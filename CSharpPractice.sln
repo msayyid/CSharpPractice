@@ -50,6 +50,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Milestone10Practice2EFCoreP
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Milestone10Practice3EFCoreApiPractice", "Milestone10Practice3EFCoreApiPractice\Milestone10Practice3EFCoreApiPractice.csproj", "{3556761B-6CC9-428B-8F68-283114C6E357}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Milestone10Practice4MixedPractice", "Milestone10Practice4MixedPractice\Milestone10Practice4MixedPractice.csproj", "{2883490E-40F8-402C-A611-95AC2738FCF3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Milestone10Practice4MixedPractice2", "Milestone10Practice4MixedPractice2\Milestone10Practice4MixedPractice2.csproj", "{7F746CE2-C4C6-42D2-8208-1EF0D1B61C83}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Milestone10Practice4MixedPractice3", "Milestone10Practice4MixedPractice3\Milestone10Practice4MixedPractice3.csproj", "{6D1E2C07-0545-419F-B68A-DC32EAE48B99}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -156,6 +162,18 @@ Global
 		{3556761B-6CC9-428B-8F68-283114C6E357}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3556761B-6CC9-428B-8F68-283114C6E357}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3556761B-6CC9-428B-8F68-283114C6E357}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2883490E-40F8-402C-A611-95AC2738FCF3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2883490E-40F8-402C-A611-95AC2738FCF3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2883490E-40F8-402C-A611-95AC2738FCF3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2883490E-40F8-402C-A611-95AC2738FCF3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7F746CE2-C4C6-42D2-8208-1EF0D1B61C83}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F746CE2-C4C6-42D2-8208-1EF0D1B61C83}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7F746CE2-C4C6-42D2-8208-1EF0D1B61C83}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7F746CE2-C4C6-42D2-8208-1EF0D1B61C83}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6D1E2C07-0545-419F-B68A-DC32EAE48B99}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D1E2C07-0545-419F-B68A-DC32EAE48B99}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6D1E2C07-0545-419F-B68A-DC32EAE48B99}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6D1E2C07-0545-419F-B68A-DC32EAE48B99}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 	EndGlobalSection

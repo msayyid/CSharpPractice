@@ -27,5 +27,13 @@ public class AppDbContext : DbContext
     // -- call the DbContext constructor and give it these database options
     // ________________________________________________________
     
-    public DbSet<SupportTicket> SupportTickets { get; set; } = null!;
+    public DbSet<SupportTicket> SupportTickets { get; set; } = null!; // SupportTickets table/data
+
+    public DbSet<User> Users { get; set; } = null!; // Users table/data -> C# / EF Core access point to the Users table/data
+    // the real table physically exists inside: supporttickets.db
+    // DbSet<User> is EF Core's C# representation/interface for working with that data
+
+    public DbSet<Tag> Tags { get; set; } = null!; // EF Core access point to Tags data
+    // for this simple many-to-many relationship, EF Core can automatically creat the junction table for us
+    // because it sees both entities, and their navigation properties
 }

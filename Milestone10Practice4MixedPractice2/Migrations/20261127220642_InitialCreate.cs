@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace Milestone10Practice3EFCoreApiPractice.Migrations
+namespace Milestone10Practice4MixedPractice2.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration
@@ -11,18 +11,19 @@ namespace Milestone10Practice3EFCoreApiPractice.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "SupportTickets",
+                name: "books",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Title = table.Column<string>(type: "TEXT", nullable: false),
-                    Category = table.Column<string>(type: "TEXT", nullable: false),
-                    IsClosed = table.Column<bool>(type: "INTEGER", nullable: false)
+                    Name = table.Column<string>(type: "TEXT", nullable: false),
+                    Author = table.Column<string>(type: "TEXT", nullable: false),
+                    Price = table.Column<decimal>(type: "TEXT", nullable: false),
+                    IsAvailable = table.Column<bool>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_SupportTickets", x => x.Id);
+                    table.PrimaryKey("PK_books", x => x.Id);
                 });
         }
 
@@ -30,7 +31,7 @@ namespace Milestone10Practice3EFCoreApiPractice.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "SupportTickets");
+                name: "books");
         }
     }
 }

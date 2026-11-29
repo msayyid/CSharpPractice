@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Milestone10Practice3EFCoreApiPractice.Data;
 using Milestone10Practice3EFCoreApiPractice.Services;
 
+using System.Text.Json.Serialization;
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddScoped<SupportTicketService>(); // register SupportTicketService with DI
 // Scoped -> one service instance per HTTP request
@@ -13,7 +15,12 @@ builder.Services.AddDbContext<AppDbContext>(options => // register AppDbContext 
     );
 });
 
-builder.Services.AddControllers(); // Add/register the services ASP.NET Core needs for controller-based APIs
+builder.Services.AddControllers() // Add/register the services ASP.NET Core needs for controller-based APIs
+        .AddJsonOptions(options =>
+        {
+                options.JsonSerializerOptions.ReferenceHandler =
+                        ReferenceHandler.IgnoreCycles;
+        }); // this tells json: if you encounter a relationship that loops back to an object you've already serialized, don't keep following it forever
 // -> enable/setup controller functionality
 /*
 builder.services.addbcontext<appdbcontext>()
@@ -162,3 +169,50 @@ DbContext
 // EF Core
 //         ↓
 // SQLite
+
+
+
+
+// Lesson 12 - Update + Delete through Service and Controller
+
+
+// Lesson 13 - test the full EF Core API
+
+
+
+
+// Lesson 14 - EF Core Relationships
+
+// question - regarding migration: so we need to create migrations whenever we make changes to the database?
+// like as in structural change, add another table, or remove a table, a junction table etc...???
+
+
+// Lesson 15 - Creating related data + Include()
+
+
+// Lesson 16 - Handle related data in the controller
+
+
+
+// Lesson 17 - Many-to-Many in EF Core
+
+// new model structure -> new migration -> database update
+
+
+
+// Lesson 18 - Use the many-to-many relationship
+
+// 1. create a tag
+// 2. attach a tag to a supportticket
+// 3. load a supportticket with its tags
+
+
+// Include(...)
+// -> load related objects
+
+// navigation property
+// -> C# way to move between related objects
+
+// junction table
+// -> actual database structure storing many-to-many relationships
+

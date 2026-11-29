@@ -1,0 +1,32 @@
+namespace Milestone10Practice4MixedPractice.Models;
+
+public class Product
+{
+    // primary key
+    // ef recognizes id as the PK by convention
+    // for our SQLite setup, the db generates its value 
+    // when a new product is inserted
+    public int Id { get; set; } 
+    
+    // non-nullable string, initialized to an empty string.
+    // this does not prevent someone from entering an empty name
+    public string Name { get; set; } = "";
+    
+    // its default value is zero
+    public decimal Price { get; set; } 
+    
+    // default is false
+    public bool IsAvailable { get; set; }  
+    // bool and decimal are already non-nullable
+}
+
+
+// private int Id { get; set; }
+// private string Name { get; set; } = "";
+//
+//
+// These should be public in our current EF Core setup.
+//
+//     By convention, EF Core discovers public properties with getters and setters. Additionally, our services and controllers need to access these properties.
+//
+//     Making something private doesn't make it a primary key or automatically generated.

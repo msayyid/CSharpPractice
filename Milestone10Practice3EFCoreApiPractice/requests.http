@@ -1,0 +1,142 @@
+#POST http://localhost:5180/tickets
+#Content-Type: application/json
+#
+#{
+#  "title": "Cannot log in",
+#  "category": "Account",
+#  "isClosed": false
+#}
+#
+#
+#####
+#
+#
+#POST http://localhost:5180/tickets
+#Content-Type: application/json
+#
+#{
+#  "title": "Payment failed",
+#  "category": "Billing",
+#  "isClosed": false
+#}
+#
+#
+##### // get all
+#
+#GET http://localhost:5180/tickets
+#
+#
+###### //
+#GET http://localhost:5180/tickets/1
+#
+#
+###### //
+#GET http://localhost:5180/tickets/999
+#
+#
+###### // put
+#PUT http://localhost:5180/tickets/1
+#Content-Type: application/json
+#
+#{
+#  "id": 12345,
+#  "title": "Cannot log in to website",
+#  "category": "Technical",
+#  "isClosed": true
+#}
+#
+#
+#
+##### // delete
+#DELETE http://localhost:5180/tickets/2
+
+
+
+
+
+
+
+
+
+
+
+POST http://localhost:5180/users
+Content-Type: application/json
+
+{
+  "name": "Alice"
+}
+
+
+
+
+####
+
+POST http://localhost:5180/tickets
+Content-Type: application/json
+
+{
+  "title": "Cannot log in",
+  "category": "Account",
+  "isClosed": false,
+  "userId": 1
+}
+
+
+
+###
+###### //
+GET http://localhost:5180/tickets/2/with-user
+
+
+
+###### //
+GET http://localhost:5180/users/1/with-tickets
+
+
+
+
+
+
+
+####
+####
+####
+####
+####
+####
+####
+
+
+
+
+
+
+### Create tag 1
+POST http://localhost:5180/tags
+Content-Type: application/json
+
+{
+  "name": "Urgent"
+}
+
+
+### Create tag 2
+POST http://localhost:5180/tags
+Content-Type: application/json
+
+{
+  "name": "Login"
+}
+
+
+### Add tag 1 to ticket 2
+POST http://localhost:5180/tickets/2/tags/1
+
+
+### Add tag 2 to ticket 2
+POST http://localhost:5180/tickets/2/tags/2
+
+
+### Get ticket 2 with its tags
+GET http://localhost:5180/tickets/2/with-tags

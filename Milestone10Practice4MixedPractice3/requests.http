@@ -1,0 +1,63 @@
+@baseUrl = http://localhost:5188
+
+### 1. Create an active employee
+POST {{baseUrl}}/employees
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "department": "Engineering",
+  "salary": 45000,
+  "isActive": true
+}
+
+### 2. Create an inactive employee
+POST {{baseUrl}}/employees
+Content-Type: application/json
+
+{
+  "name": "Bob",
+  "department": "Finance",
+  "salary": 40000,
+  "isActive": false
+}
+
+### 3. Get all employees
+GET {{baseUrl}}/employees
+
+### 4. Get employee by ID
+GET {{baseUrl}}/employees/1
+
+### 5. Get active employees
+GET {{baseUrl}}/employees/active
+
+### 6. Update an employee
+PUT {{baseUrl}}/employees/1
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "department": "Engineering",
+  "salary": 50000,
+  "isActive": true
+}
+
+### 7. Delete an employee
+DELETE {{baseUrl}}/employees/2
+
+### 8. Verify the employee was deleted (expected 404)
+GET {{baseUrl}}/employees/2
+
+### 9. Test validation (expected 400)
+POST {{baseUrl}}/employees
+Content-Type: application/json
+
+{
+  "name": "",
+  "department": "Engineering",
+  "salary": 35000,
+  "isActive": true
+}
+
+### 10. Get all remaining employees
+GET {{baseUrl}}/employees

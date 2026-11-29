@@ -15,7 +15,8 @@ public class SupportTicketsController : ControllerBase // means:
 {
     private readonly SupportTicketService _service; // store the injected service so all controller methods can use it
     // private only this controller class can access the field
-    // readonly -> after we assign the field in the constructor, we cannot replace it with another service object later
+    // readonly -> after we assign the field in the constructo
+    // r, we cannot replace it with another service object later
 
     public SupportTicketsController(SupportTicketService service)
     {
@@ -79,12 +80,120 @@ public class SupportTicketsController : ControllerBase // means:
         }
         var createdTicket = await _service.CreateAsync(newTicket);
 
+        if (createdTicket is null)
+        {
+            return BadRequest("User does not exist");
+        }
+        
         return CreatedAtAction(
             nameof(GetById), // name of the method that could retrieve this new object
             new { id = createdTicket.Id }, // how to retrieve it, what param to use
             createdTicket); // and the created object itself 
+        
+        // mental model: 
+        // POST ticket -> service checks UserId -> user exists?: yes -> create ticket or no -> return null -> controller maps null to 400 bad request
+        
+        // ???????
+        // question: so this means we cannot have a ticket without a user correct? 
+        // to create a ticket we must make sure user exists?????
+        // -- answered --
+        // yes, with the current design, we cannot have independent tickets
+        
     }
     
+    
+    // PUT, update
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Update(int id, SupportTicket updatedTicket)
+    {
+        if (string.IsNullOrWhiteSpace(updatedTicket.Category))
+        {
+            return BadRequest("Category cannot be empty");
+        }
+
+        if (string.IsNullOrWhiteSpace(updatedTicket.Title))
+        {
+            return BadRequest("Title cannot be empty");
+        }
+
+        var ticket = await _service.UpdateAsync(id, updatedTicket);
+        if (ticket is null)
+        {
+            return NotFound();
+        }
+
+        return Ok(ticket);
+
+    }
+    
+    
+    // DELETE
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        bool result = await _service.DeleteAsync(id);
+        if (!result)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
+    }
+    
+    
+    // get a ticket with its related user
+    [HttpGet("{id}/with-user")]
+    public async Task<IActionResult> GetByIdWithUser(int id)
+    {
+        var ticket = await _service.GetByIdWithUserAsync(id);
+
+        if (ticket is null)
+        {
+            return NotFound();
+        }
+
+        return Ok(ticket);
+        // -- question --: so this means get ticket with user, but why are we putting this inside users controller? 
+        // second so in here, if successful, we will get ticket.User, meaning from ticket we will have access to its user???
+    }
+    
+    
+    // attach tag to ticket
+    [HttpPost("{ticketId}/tags/{tagId}")]
+    public async Task<IActionResult> AddTag(int ticketId, int tagId)
+    {
+        var result = await _service.AddTagToTicketAsync(ticketId, tagId);
+
+        if (!result)
+        {
+            return NotFound();
+        }
+
+        return NoContent(); // why no content? we do create at or at least like ok????
+        // --- answered:::::!!!!
+        // this endpoint doesn't create a new Ticket or a new Tag
+        // it just modifies the relationship between two existing resources
+        // so return NoContent();
+        // means:
+        // the operation succeeded, and there is nothing that needs to be returned
+        // in the response body
+        
+        
+    }
+    
+    // get ticket with tags
+    [HttpGet("{id}/with-tags")]
+    public async Task<IActionResult> GetWithTags(int id)
+    {
+        var ticket = await _service.GetTicketWithTagsAsync(id);
+        if (ticket is null)
+        {
+            return NotFound();
+            
+        }
+
+        return Ok(ticket);
+    }
 }
 
 

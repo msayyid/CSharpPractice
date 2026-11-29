@@ -3,14 +3,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Milestone10Practice3EFCoreApiPractice.Data;
+using Milestone10Practice4MixedPractice.Data;
 
 #nullable disable
 
-namespace Milestone10Practice3EFCoreApiPractice.Migrations
+namespace Milestone10Practice4MixedPractice.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261119200130_InitialCreate")]
+    [Migration("20261127214854_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -19,26 +19,25 @@ namespace Milestone10Practice3EFCoreApiPractice.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
-            modelBuilder.Entity("Milestone10Practice3EFCoreApiPractice.Models.SupportTicket", b =>
+            modelBuilder.Entity("Milestone10Practice4MixedPractice.Models.Product", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Category")
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsClosed")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
+                    b.Property<decimal>("Price")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
-                    b.ToTable("SupportTickets");
+                    b.ToTable("Products");
                 });
 #pragma warning restore 612, 618
         }
