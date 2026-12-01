@@ -97,4 +97,61 @@ public class EmployeeService
     }
     
     
+    // retrieve an employee with their projects
+    public async Task<Employee?> GetByIdWithProjectsAsync(int id)
+    {
+        var employee = await _context.Employees
+            .Include(e => e.Projects)
+            .FirstOrDefaultAsync(e => e.Id == id);
+
+        return employee;
+    }
+    
+    
+    // assign a skill to an employee
+    public async Task<bool> AddSkillToEmployeeAsync(int employeeId, int skillId)
+    {
+        // retrieve the employee with their existing skills
+        var employee = await _context.Employees
+            .Include(e => e.Skills)
+            .FirstOrDefaultAsync(e => e.Id == employeeId);
+        if (employee is null)
+        {
+            return false;
+        }
+        
+        // retrieve the skill we want to assign
+        var skill = await _context.Skills.FirstOrDefaultAsync(s => s.Id == skillId);
+        if (skill is null)
+        {
+            return false;
+        }
+        
+        // if the employee already has the skill,
+        // return without adding it again.
+        // if (employee.Skills.Contains(skill))
+        if (employee.Skills.Any(s => s.Id == skillId))
+        {
+            return true;
+        }
+        
+        
+        // establish the many-to-many relationship
+        employee.Skills.Add(skill);
+        await _context.SaveChangesAsync();
+        return true;
+    }
+    
+    
+    // retrieve an employee with their skills
+    public async Task<Employee?> GetByIdWithSkillsAsync(int id)
+    {
+        var employee = await _context.Employees
+            .Include(e => e.Skills)
+            .FirstOrDefaultAsync(e => e.Id == id);
+        
+        return employee;
+    }
+    
+    
 }

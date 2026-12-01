@@ -20,4 +20,8 @@ public class AppDbContext : DbContext // inherit ef core functionality
     // and removing projects from the database
     public DbSet<Project> Projects { get; set; } = null!; // this means we get to have access to the actual db - yes that is correct
 
+    public DbSet<Skill> Skills { get; set; } = null!;
+    // after adding new table, we need to create migrations and apply them,
+    // so that the changes are made in the actual database
+
 }

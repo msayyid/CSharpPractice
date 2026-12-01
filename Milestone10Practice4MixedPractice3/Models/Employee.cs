@@ -14,5 +14,11 @@ public class Employee
     // inside Project already establishes the relationship.
     public List<Project> Projects { get; set; } = new();
     // navigate to many objects -> collection property
+    
+    
+    // collection navigation property for the skills
+    public List<Skill> Skills { get; set; } = new();
+    
+    
 
 }
