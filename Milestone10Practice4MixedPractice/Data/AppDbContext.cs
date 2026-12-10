@@ -18,4 +18,11 @@ public class AppDbContext : DbContext
     // null! suppresses the compiler's nullability warning
     // because EF Core will initialize this property
     public DbSet<Product> Products { get; set; } = null!;
+
+    public DbSet<Category> Categories { get; set; } = null!;
+    // access point to the categories table for us
+    
+    
+    // now the access point to the suppliers table
+    public DbSet<Supplier> Suppliers { get; set; } = null!;
 }

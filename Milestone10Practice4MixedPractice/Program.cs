@@ -1,20 +1,60 @@
 using Microsoft.EntityFrameworkCore;
 using Milestone10Practice4MixedPractice.Data;
+using Milestone10Practice4MixedPractice.Models;
+using Milestone10Practice4MixedPractice.Services;
+
+// handling circular references
+using System.Text.Json.Serialization;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 // register AppDbContext with DI
-builder.Services.AddDbContext<AppDbContext>(options =>  // something don't feel right
+builder.Services.AddDbContext<AppDbContext>(options => 
 {
     options.UseSqlite( // configure EF Core to use SQLite
         // retrieve the connection string from appsettings.json
-        builder.Configuration.GetConnectionString(("DefaultConnection"))
+        builder.Configuration.GetConnectionString("DefaultConnection")
     );
 });
+
+
+// register product service with DI container,
+// allowing ASP.NET Core to inject it into controllers
+// scoped means one instance per HTTP request (when needed).
+builder.Services.AddScoped<ProductService>();
+
+
+// register the services required for controller-based APIs
+// builder.Services.AddControllers();
+
+
+// handling circular references
+builder.Services.AddControllers().AddJsonOptions(options =>
+{
+    // prevent JSON serialization errors caused by circular references
+    options.JsonSerializerOptions.ReferenceHandler =
+        ReferenceHandler.IgnoreCycles;
+    // this prevents the serialization error by replacing circular
+    // references with null.
+});
+
+
+// register the Category Service with DI
+builder.Services.AddScoped<CategoryService>(); // this makes it available for the controllers' use
+
+
+// register the Supplier service with DI
+builder.Services.AddScoped<SupplierService>(); 
+
+
 var app = builder.Build();
 
 app.MapGet("/", () => "Hello World!");
+
+// map controller routes so incoming HTTP requests
+// can reach the appropriate controller endpoints
+app.MapControllers();
 
 app.Run();
 
@@ -137,3 +177,52 @@ app.Run();
 //
 //
 // Executes pending migrations against the database.
+
+
+
+
+
+// -- migrations 
+// protected override void Up(MigrationBuilder migrationBuilder)
+// {
+//     // Remove the existing foreign key constraint
+//     // before modifying the CategoryId column.
+//     migrationBuilder.DropForeignKey(
+//         name: "FK_Products_Categories_CategoryId",
+//         table: "Products");
+// 
+//     // Change CategoryId from nullable to non-nullable.
+//     // Every product must now belong to a category.
+//     migrationBuilder.AlterColumn<int>(
+//         name: "CategoryId",
+//         table: "Products",
+//         type: "INTEGER",
+//         nullable: false, // NULL values are no longer allowed.
+//         defaultValue: 0, // Default value introduced by EF Core.
+//         oldClrType: typeof(int),
+//         oldType: "INTEGER",
+//         oldNullable: true); // The column was previously nullable.
+// 
+//     // Recreate the foreign key constraint.
+//     // CategoryId must reference an existing category's Id.
+//     migrationBuilder.AddForeignKey(
+//         name: "FK_Products_Categories_CategoryId",
+//         table: "Products",
+//         column: "CategoryId",
+//         principalTable: "Categories",
+//         principalColumn: "Id",
+// 
+//         // If a category is deleted, all products
+//         // belonging to that category are also deleted.
+//         onDelete: ReferentialAction.Cascade);
+// }
+
+
+
+
+//// Cascade deletion automatically deletes dependent entities
+// // when their parent entity is deleted.
+// 
+// // EF Core warns about potential data loss when changing
+// // an existing nullable column to a non-nullable column.
+// // We populated all existing foreign keys before migrating.
