@@ -1,6 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using Milestone10Practice4MixedPractice2.Data;
+using Milestone10Practice4MixedPractice2.Services;
 
+
+// handling circular references
+// i could not remember the syntax myslef, 
+// i looked at the previous code
+using System.Text.Json.Serialization;
 var builder = WebApplication.CreateBuilder(args);
 
 // basically we need to register dbcontext with DI
@@ -12,7 +18,29 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     );
 }); // in here i looked as well
 
+
+// register BookService with DI container,
+// allowing it to be injected into controllers
+// scoped means one instance per HTTP request when needed
+builder.Services.AddScoped<BookService>();
+
+
+// enable controllers
+// builder.Services.AddControllers(); 
+
+// handling circular references
+builder.Services.AddControllers().AddJsonOptions(options =>
+{
+    // prevents JSON serialization errors caused by circular references
+    options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+    // replaces the circular references with null
+    // i couldn't remember myself(((
+});
+
 var app = builder.Build();
+
+// enabling mapping controllers
+app.MapControllers();
 
 app.MapGet("/", () => "Hello World!");
 

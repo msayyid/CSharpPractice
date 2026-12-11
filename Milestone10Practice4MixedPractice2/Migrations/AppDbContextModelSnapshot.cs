@@ -16,15 +16,29 @@ namespace Milestone10Practice4MixedPractice2.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
-            modelBuilder.Entity("Milestone10Practice4MixedPractice2.Models.Books", b =>
+            modelBuilder.Entity("Milestone10Practice4MixedPractice2.Models.Author", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Author")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Authors");
+                });
+
+            modelBuilder.Entity("Milestone10Practice4MixedPractice2.Models.Book", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AuthorId")
+                        .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsAvailable")
                         .HasColumnType("INTEGER");
@@ -38,7 +52,25 @@ namespace Milestone10Practice4MixedPractice2.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("books");
+                    b.HasIndex("AuthorId");
+
+                    b.ToTable("books", (string)null);
+                });
+
+            modelBuilder.Entity("Milestone10Practice4MixedPractice2.Models.Book", b =>
+                {
+                    b.HasOne("Milestone10Practice4MixedPractice2.Models.Author", "AuthorDetails")
+                        .WithMany("Books")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AuthorDetails");
+                });
+
+            modelBuilder.Entity("Milestone10Practice4MixedPractice2.Models.Author", b =>
+                {
+                    b.Navigation("Books");
                 });
 #pragma warning restore 612, 618
         }

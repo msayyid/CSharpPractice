@@ -1,0 +1,266 @@
+@baseUrl = http://localhost:5084
+
+### 1. Create an available book
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "1984",
+  "author": "George Orwell",
+  "price": 12.99,
+  "isAvailable": true
+}
+
+
+### 2. Create an unavailable book
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "Animal Farm",
+  "author": "George Orwell",
+  "price": 9.99,
+  "isAvailable": false
+}
+
+
+### 3. Create a book by another author
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "The Hobbit",
+  "author": "J.R.R. Tolkien",
+  "price": 14.99,
+  "isAvailable": true
+}
+
+
+### 4. Retrieve all books
+GET {{baseUrl}}/books
+
+
+### 5. Retrieve a book by ID
+GET {{baseUrl}}/books/1
+
+
+### 6. Retrieve available books
+GET {{baseUrl}}/books/available
+
+
+### 7. Retrieve books by author
+GET {{baseUrl}}/books/by-author?author=George%20Orwell
+
+
+### 8. Search for a nonexistent author
+GET {{baseUrl}}/books/by-author?author=Unknown
+
+
+### 9. Search without an author
+GET {{baseUrl}}/books/by-author
+
+
+### 10. Update a book
+PUT {{baseUrl}}/books/1
+Content-Type: application/json
+
+{
+  "name": "1984",
+  "author": "George Orwell",
+  "price": 15.99,
+  "isAvailable": false
+}
+
+
+### 11. Verify the update
+GET {{baseUrl}}/books/1
+
+
+### 12. Delete a book
+DELETE {{baseUrl}}/books/2
+
+
+### 13. Retrieve the deleted book
+GET {{baseUrl}}/books/2
+
+
+### 14. Create a book with an empty name
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "",
+  "author": "George Orwell",
+  "price": 10,
+  "isAvailable": true
+}
+
+
+### 15. Create a book with an empty author
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "Test Book",
+  "author": "",
+  "price": 10,
+  "isAvailable": true
+}
+
+
+### 16. Create a book with a negative price
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "Test Book",
+  "author": "Test Author",
+  "price": -10,
+  "isAvailable": true
+}
+
+
+### 17. Update a nonexistent book
+PUT {{baseUrl}}/books/999
+Content-Type: application/json
+
+{
+  "name": "Test Book",
+  "author": "Test Author",
+  "price": 10,
+  "isAvailable": true
+}
+
+
+### 18. Delete a nonexistent book
+DELETE {{baseUrl}}/books/999
+
+
+### 19. Retrieve all remaining books
+GET {{baseUrl}}/books
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@baseUrl = http://localhost:5084
+
+### 1. Retrieve all books with author details
+GET {{baseUrl}}/books
+
+
+### 2. Retrieve a specific book
+GET {{baseUrl}}/books/1
+
+
+### 3. Retrieve available books
+GET {{baseUrl}}/books/available
+
+
+### 4. Filter by author name
+GET {{baseUrl}}/books/by-author?authorName=George%20Orwell
+
+
+### 5. Filter by author ID
+GET {{baseUrl}}/books/by-author-id/2
+
+
+### 6. Filter by nonexistent author ID
+GET {{baseUrl}}/books/by-author-id/999
+
+
+### 7. Missing author name
+GET {{baseUrl}}/books/by-author
+
+
+### 8. Create a book with a valid author
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "Animal Farm",
+  "price": 9.99,
+  "isAvailable": true,
+  "authorId": 1
+}
+
+
+### 9. Create a book with an invalid author
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "Invalid Book",
+  "price": 10,
+  "isAvailable": true,
+  "authorId": 999
+}
+
+
+### 10. Create a book without an author ID
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "name": "Missing Author",
+  "price": 10,
+  "isAvailable": true
+}
+
+
+### 11. Update a book with a valid author
+PUT {{baseUrl}}/books/1
+Content-Type: application/json
+
+{
+  "name": "1984",
+  "price": 17.99,
+  "isAvailable": true,
+  "authorId": 1
+}
+
+
+### 12. Update a book with an invalid author
+PUT {{baseUrl}}/books/1
+Content-Type: application/json
+
+{
+  "name": "1984",
+  "price": 20,
+  "isAvailable": true,
+  "authorId": 999
+}
+
+
+### 13. Update a nonexistent book
+PUT {{baseUrl}}/books/999
+Content-Type: application/json
+
+{
+  "name": "Test Book",
+  "price": 10,
+  "isAvailable": true,
+  "authorId": 1
+}
+
+
+### 14. Verify failed update did not modify the book
+GET {{baseUrl}}/books/1
+
+
+### 15. Retrieve all books
+GET {{baseUrl}}/books

@@ -14,4 +14,16 @@ public class AppDbContext : DbContext
 
     public DbSet<Book> Books { get; set; } = null!;  // this basically gives as access to use Books table
     // in here half, half, like i knew what needed to be done, but haven't memorized the syntax
+    
+    // access point to the Authors table
+    public DbSet<Author> Authors { get; set; } = null!;
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+        
+        // explicitly map the Book entity to the existing table
+        // prevent unnecessary table renaming during migration
+        modelBuilder.Entity<Book>().ToTable("books");
+    }
 }

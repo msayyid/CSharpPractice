@@ -8,3 +8,17 @@ riderModule.iml
 **/obj/
 **/bin/
 /.vs/
+
+
+# macOS files
+.DS_Store
+
+# SQLite temporary files
+*.db-shm
+*.db-wal
+
+# Database backups
+*-backup.db
+
+# Rider HTTP client responses
+.http/
