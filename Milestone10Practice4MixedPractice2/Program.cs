@@ -37,6 +37,14 @@ builder.Services.AddControllers().AddJsonOptions(options =>
     // i couldn't remember myself(((
 });
 
+
+// register AuthorService with DI
+builder.Services.AddScoped<AuthorService>();
+
+
+// register SupplierService with DI container
+builder.Services.AddScoped<SupplierService>();
+
 var app = builder.Build();
 
 // enabling mapping controllers

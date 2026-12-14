@@ -18,4 +18,11 @@ public class Book
     // nullable because an author may not have been assigned or loaded.
     // We don't use new() because we don't want to create a new author. 
     public Author? AuthorDetails { get; set; }
+    
+    
+    // A book can be supplied by many suppliers
+    // collection navigation property 
+    // Together with `Supplier.Books` this allows EF Core
+    // to discover the many-to-many relationship automatically. 
+    public List<Supplier> Suppliers { get; set; } = new();
 }

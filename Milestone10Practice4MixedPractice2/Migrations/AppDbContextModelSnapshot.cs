@@ -16,6 +16,21 @@ namespace Milestone10Practice4MixedPractice2.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
+            modelBuilder.Entity("BookSupplier", b =>
+                {
+                    b.Property<int>("BooksId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SuppliersId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("BooksId", "SuppliersId");
+
+                    b.HasIndex("SuppliersId");
+
+                    b.ToTable("BookSupplier");
+                });
+
             modelBuilder.Entity("Milestone10Practice4MixedPractice2.Models.Author", b =>
                 {
                     b.Property<int>("Id")
@@ -55,6 +70,40 @@ namespace Milestone10Practice4MixedPractice2.Migrations
                     b.HasIndex("AuthorId");
 
                     b.ToTable("books", (string)null);
+                });
+
+            modelBuilder.Entity("Milestone10Practice4MixedPractice2.Models.Supplier", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Suppliers");
+                });
+
+            modelBuilder.Entity("BookSupplier", b =>
+                {
+                    b.HasOne("Milestone10Practice4MixedPractice2.Models.Book", null)
+                        .WithMany()
+                        .HasForeignKey("BooksId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Milestone10Practice4MixedPractice2.Models.Supplier", null)
+                        .WithMany()
+                        .HasForeignKey("SuppliersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Milestone10Practice4MixedPractice2.Models.Book", b =>

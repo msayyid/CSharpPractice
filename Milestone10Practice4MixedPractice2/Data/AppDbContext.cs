@@ -13,7 +13,7 @@ public class AppDbContext : DbContext
     }
 
     public DbSet<Book> Books { get; set; } = null!;  // this basically gives as access to use Books table
-    // in here half, half, like i knew what needed to be done, but haven't memorized the syntax
+
     
     // access point to the Authors table
     public DbSet<Author> Authors { get; set; } = null!;
@@ -26,4 +26,11 @@ public class AppDbContext : DbContext
         // prevent unnecessary table renaming during migration
         modelBuilder.Entity<Book>().ToTable("books");
     }
+    
+    // Access point for querying and modifying suppliers 
+    public DbSet<Supplier> Suppliers { get; set; } = null!; 
+    
+    // EF Core discovers the many-to-many relationship through the collection navigation properties
+    // in `Book` and `Supplier`. It automatically creates a junction table containing
+    // the foreign keys and a composite primary key. 
 }

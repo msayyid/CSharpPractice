@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Milestone10Practice4MixedPractice2.Data;
+using Milestone10Practice4MixedPractice2.Enums;
 using Milestone10Practice4MixedPractice2.Models;
 
 namespace Milestone10Practice4MixedPractice2.Services;
@@ -38,6 +39,12 @@ public class BookService
         // make sure authorDetails is null
         newBook.AuthorDetails = null;
         
+        // prevent creating suppliers in here
+        newBook.Suppliers = new();
+        
+        // ignore any client-supplied book id
+        newBook.Id = 0;
+        
         // add the new book
         _context.Books.Add(newBook);
         await _context.SaveChangesAsync();
@@ -51,11 +58,12 @@ public class BookService
         return newBook;
     }
     
-    // retrieve all books with author details
+    // retrieve all books with author details and their suppliers
     public async Task<List<Book>> GetAllAsync()
     {
         return await _context.Books
             .Include(b => b.AuthorDetails)
+            .Include(b => b.Suppliers)
             .ToListAsync();
     }
     
@@ -64,6 +72,7 @@ public class BookService
     {
         var book = await _context.Books
             .Include(b => b.AuthorDetails)
+            .Include(b => b.Suppliers)
             .FirstOrDefaultAsync(b => b.Id == id);
         return book;
     }
@@ -74,6 +83,7 @@ public class BookService
     {
         return await _context.Books
             .Include(b => b.AuthorDetails)
+            .Include(b => b.Suppliers)
             .Where(b => b.IsAvailable).ToListAsync();
     }
     
@@ -90,6 +100,7 @@ public class BookService
     {
         return await _context.Books
             .Include(b => b.AuthorDetails)
+            .Include(b => b.Suppliers)
             .Where(b => b.AuthorDetails!.Name == name) // i am getting a warning for null reference in here
             .ToListAsync();
     }
@@ -99,6 +110,7 @@ public class BookService
     {
         return await _context.Books
             .Include(b => b.AuthorDetails)
+            .Include(b => b.Suppliers)
             .Where(b => b.AuthorId == id) // null reference warning fixed with "!"
             .ToListAsync();
     }
@@ -135,9 +147,15 @@ public class BookService
         book.Price = updatedBook.Price;
         book.AuthorId = updatedBook.AuthorId;
         await _context.SaveChangesAsync();
-
+        
+        // Explicitly load the related author. 
         await _context.Entry(book)
             .Reference(b => b.AuthorDetails)
+            .LoadAsync();
+        
+        // Explicitly load the related suppliers. 
+        await _context.Entry(book)
+            .Collection(b => b.Suppliers)
             .LoadAsync();
         return (book, false);
     } 
@@ -158,5 +176,77 @@ public class BookService
     }
     
     
+    // assign a supplier to a book
+    public async Task<SupplierAssignmentResult> AddSupplierToBookAsync(int bookId, int supplierId)
+    {
+        Book? book = await _context.Books
+            .Include(b => b.Suppliers)
+            .FirstOrDefaultAsync(b => b.Id == bookId);
+        if (book is null)
+        {
+            return SupplierAssignmentResult.BookNotFound;
+        }
+
+        Supplier? supplier = await _context.Suppliers
+            .FirstOrDefaultAsync(s => s.Id == supplierId);
+        if (supplier is null)
+        {
+            return SupplierAssignmentResult.SupplierNotFound;
+        }
+        
+        // check if not already assigned
+        if (book.Suppliers.Any(s => s.Id == supplierId))
+        {
+            // checks whether the supplier is already associated with the book
+            return SupplierAssignmentResult.AlreadyAssigned;
+        }
+
+        book.Suppliers.Add(supplier);
+        await _context.SaveChangesAsync();
+        return SupplierAssignmentResult.Success;
+
+    }
     
+    
+    // remove a supplier from a book
+    public async Task<SupplierRemovalResult> RemoveSupplierFromBookAsync(int bookId, int supplierId)
+    {
+        var book = await _context.Books
+            .Include(b => b.Suppliers)
+            .FirstOrDefaultAsync(b => b.Id == bookId);
+        if (book is null)
+        {
+            return SupplierRemovalResult.BookNotFound;
+        }
+
+        var supplier = await _context.Suppliers
+            .FirstOrDefaultAsync(s => s.Id == supplierId);
+        if (supplier is null)
+        {
+            return SupplierRemovalResult.SupplierNotFound;
+        }
+        
+        // relationship doesn't exist
+        var relationshipExists = book.Suppliers.Any(s => s.Id == supplierId);
+        if (!relationshipExists)
+        {
+            return SupplierRemovalResult.RelationshipNotFound;
+        }
+        
+        // remove only the relationship, not the supplier itself
+        // EF Core deletes the corresponding junction table record. 
+        book.Suppliers.Remove(supplier);
+        await _context.SaveChangesAsync();
+        
+        return SupplierRemovalResult.Success;
+        
+    }
+    
+    
+    
+    
+    
+
+
+
 }

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Milestone10Practice4MixedPractice2.Enums;
 using Milestone10Practice4MixedPractice2.Models;
 using Milestone10Practice4MixedPractice2.Services;
 
@@ -167,6 +168,66 @@ public class BooksController : ControllerBase
         }
 
         return NoContent();
+    }
+    
+    
+    // assign a supplier
+    [HttpPost("{bookId}/suppliers/{supplierId}")]
+    public async Task<IActionResult> AddSupplierToBook(int bookId, int supplierId)
+    {
+        var result = await _service.AddSupplierToBookAsync(bookId, supplierId);
+        if (result is SupplierAssignmentResult.BookNotFound)
+        {
+            return NotFound("Book Not Found");
+        }
+
+        if (result is SupplierAssignmentResult.SupplierNotFound)
+        {
+            return NotFound("SupplierAssignmentResult.SupplierNotFound");
+
+        }
+
+        if (result is SupplierAssignmentResult.AlreadyAssigned)
+        {
+            return Conflict("SupplierAssignmentResult.AlreadyAssigned");
+        }
+
+        return NoContent();
+    }
+    
+    
+    // remove a supplier association
+    [HttpDelete("{bookId}/suppliers/{supplierId}")]
+    public async Task<IActionResult> RemoveSupplierFromBook(int bookId, int supplierId)
+    {
+        var result = await _service.RemoveSupplierFromBookAsync(bookId, supplierId);
+
+        return result switch
+        {
+            SupplierRemovalResult.BookNotFound => NotFound("Book not found"),
+            SupplierRemovalResult.RelationshipNotFound => NotFound("Supplier is not assigned to this book"),
+            SupplierRemovalResult.SupplierNotFound => NotFound("Supplier not found"),
+            SupplierRemovalResult.Success => NoContent(),
+            _ => StatusCode(500)
+            
+        };
+
+        // if (result is SupplierRemovalResult.BookNotFound)
+        // {
+        //     return NotFound(SupplierRemovalResult.BookNotFound);
+        // }
+        //
+        // if (result is SupplierRemovalResult.RelationshipNotFound)
+        // {
+        //     return NotFound(SupplierRemovalResult.RelationshipNotFound);
+        // }
+        //
+        // if (result is SupplierRemovalResult.SupplierNotFound)
+        // {
+        //     return NotFound(SupplierRemovalResult.SupplierNotFound);
+        // }
+        //
+        // return NoContent();
     }
     
 }
